@@ -1,13 +1,19 @@
 .PHONY: setup dev clean
 
-PY=python3
+VENV := .venv
+PY := $(VENV)/bin/python
+PIP := $(VENV)/bin/pip
 
 setup:
-\t$(PY) -m venv .venv
-\t. .venv/bin/activate && pip install -r apps/api/requirements.txt
+	python3 -m venv $(VENV)
+	$(PY) -m pip install --upgrade pip
+	$(PIP) install -r apps/api/requirements.txt
 
 dev:
-\t. .venv/bin/activate && UVICORN_RELOAD_DIR=apps/api uvicorn apps.api.main:app --reload --port 8000
+	$(PY) -m uvicorn apps.api.main:app --reload --port 8000
 
 clean:
-\trm -rf .venv __pycache__ */__pycache__
+	rm -rf $(VENV) .pytest_cache
+	# remove __pycache__ safely even if none exist
+	find . -type d -name "__pycache__" -prune -exec rm -rf {} +
+
