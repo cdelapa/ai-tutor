@@ -1,0 +1,1 @@
+# py-manimkit package stub

@@ -1,0 +1,1 @@
+# py-curriculum package stub
